@@ -34,7 +34,7 @@ export const VisionScreen: React.FC = () => {
         Prompt.Image(image2Path),
       ]);
       let accumulated = '';
-      for await (const token of activeChat.ask(prompt)) {
+      for await (const token of await activeChat.ask(prompt)) {
         accumulated += token;
         setResult(accumulated);
       }
